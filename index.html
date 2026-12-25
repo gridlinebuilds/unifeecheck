@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>UniFeeCheck</title>
+<meta name="claude:search" content="A free planner for students applying to undergraduate courses abroad. Choose your country and school certificate, and the questions, grading scale, requirements and documents change to match. Enter marks and test scores, pick universities in the US, UK, Canada, Australia, Europe, Hong Kong or Singapore, and see the estimated cost of applying and what each one still needs. Natural sky, lake and green hills, with a glass bubble that fills up as requirements are met. Also called a college application cost and requirements calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div id="scene" aria-hidden="true"><i></i></div>
+<header class="wrap">
+<div class="copy"><div id="brand"><i></i>UniFeeCheck</div>
+<h1>Know the cost before you apply abroad</h1>
+<p>Pick your country and school certificate. You’ll see what your applications will cost and what each university asks from students like you. For bachelor’s courses starting in 2027.</p>
+<a class="btn" href="#start">Start with your country</a></div>
+<div id="orb" role="img" aria-label="Nothing entered yet"><div id="water"><svg viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C50 0 150 0 200 20S350 40 400 20 550 0 600 20 750 40 800 20V40H0Z"/></svg></div><div id="read"><b id="obig">Your total</b><span id="osub">appears here</span></div></div>
+</header>
+<main class="wrap">
+<form id="start" class="glass" autocomplete="off">
+<fieldset><legend>About you</legend><div class="grid">
+<label for="country">Your country of citizenship<select id="country"><option value="">Choose a country</option></select></label>
+<label for="sys">Your school certificate<select id="sys"></select></label>
+<label for="show">Show costs in<select id="show"></select></label>
+<label for="card">Foreign card charge, %<input id="card" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="3.5"></label>
+</div></fieldset>
+<fieldset><legend>Your marks</legend><p class="hint" id="about" aria-live="polite"></p><div class="grid tight">
+<label for="marks" id="lmarks" class="wide"><span id="tmarks"></span><input id="marks" type="number" inputmode="decimal"></label>
+<div id="lg3" class="wide" role="group" aria-labelledby="tg3"><span id="tg3"></span><div class="g3"><select id="g0" aria-label="First grade"></select><select id="g1" aria-label="Second grade"></select><select id="g2" aria-label="Third grade"></select></div></div>
+<label for="eng12" id="leng">Class 12 English, %<input id="eng12" type="number" inputmode="decimal" min="0" max="100" step="0.1"></label>
+<label for="esch" id="lesch" class="wide"><span id="tesch"></span><input id="esch" type="number" inputmode="numeric" step="1"></label>
+<label for="kind" id="lkind">These marks are<select id="kind"><option value="p">Predicted</option><option value="f">Final</option></select></label>
+<label for="med">Years taught in English<select id="med"><option value="0">Under 3</option><option value="3">Last 3</option><option value="4">4 or more</option></select></label>
+</div></fieldset>
+<fieldset><legend>Tests you’ve taken</legend><p class="hint">Leave these blank if you haven’t taken them.</p><div class="grid tight">
+<label for="sat">SAT total<input id="sat" type="number" inputmode="numeric" min="400" max="1600" step="10"></label>
+<label for="srw">SAT Reading and Writing<input id="srw" type="number" inputmode="numeric" min="200" max="800" step="10"></label>
+<label for="ielts">IELTS overall<input id="ielts" type="number" inputmode="decimal" min="0" max="9" step="0.5"></label>
+<label for="toefl">TOEFL, new 1 to 6 scale<input id="toefl" type="number" inputmode="decimal" min="1" max="6" step="0.5"></label>
+<label for="det">Duolingo English Test<input id="det" type="number" inputmode="numeric" min="10" max="160" step="5"></label>
+</div></fieldset>
+<fieldset><legend>Where you’re applying</legend>
+<p class="hint">Choose countries, or search for a university.</p>
+<div id="chips"></div>
+<label for="q" class="sr">Search universities</label><input id="q" type="search" placeholder="Search universities">
+<div id="tiles"></div><p id="none" class="hint"></p>
+<label class="tick" for="hard"><input type="checkbox" id="hard"><span>Paying these fees would be a real hardship for my family<small>Only tick this if it is true. Most routes ask your school to confirm it, and the university decides.</small></span></label>
+</fieldset></form>
+<section id="plan" aria-live="polite" hidden></section>
+<section id="unis"></section>
+<section id="how" class="glass"><h2>How this works</h2><div class="cols">
+<div><h3>The estimate</h3><p>It adds each application fee, the cheapest English test that covers your list, the SAT reports your universities want, and your bank’s charge on foreign payments. A waiver never lowers the total until you have it.</p></div>
+<div><h3>The requirements</h3><p>They change with your country and certificate, and come from each university’s own pages, linked under its name. We never convert your grades into another country’s scale. Where a university publishes no figure, or we could not confirm it, we say so. Meeting a minimum does not mean you will get in.</p></div>
+<div><h3>Not in the total</h3><p>Taking the SAT or AP exams, extra test reports, translations, resits, visas, deposits, travel, tuition and living costs.</p></div>
+<div><h3>Prices and rates</h3><p id="rates"></p></div>
+<div><h3>Your answers</h3><p>They stay in this browser. Nothing you type is sent to us.</p></div>
+<div><h3>Before you pay</h3><p>This site is unofficial. Fees and rules change, deadlines are in the university’s time zone, and some courses ask for more than the figure shown. Open the official page first.</p></div>
+</div></section></main>
+<div id="bar" hidden><span id="btxt"></span><a class="btn" href="#plan">See my plan</a></div>
+<script src="data.js"></script><script src="systems.js"></script><script src="app.js"></script></body></html>
