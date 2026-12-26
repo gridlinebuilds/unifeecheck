@@ -118,9 +118,19 @@ unsw:{c:'AS AU BS BB BZ BW CA FJ GI GH GY IE JM KE LS LR NZ NG PG SG SB ZA GM TO
 mon:{ib:4,m:{al:'Grade E in A-level English covers it.',us:'Grade 3 in an AP English exam covers it.'}},
 };
 // Services that charge once for several universities.
-const GROUPS={ucas:{first:34.5,next:0,say:'£34.50 once, for up to five UK choices',tile:'£34.50 for all UK choices'},uni:{first:75,next:30,say:'€75 through uni-assist, then €30 for each extra one',tile:'€75'}};
+const GROUPS={
+ucas:{first:34.5,next:0,c:'GBP',say:'£34.50 once, for up to five UK choices',tile:'£34.50 for all UK choices'},
+uni:{first:75,next:30,c:'EUR',say:'€75 through uni-assist, then €30 for each extra one',tile:'€75, then €30 each'},
+ouac:{first:159,next:51,n:3,c:'CAD',say:'CA$159 for up to 3 Ontario choices, then CA$51 each',tile:'CA$159 for up to 3 in Ontario'},
+swe:{first:900,next:0,c:'SEK',say:'SEK 900 once, for all of Sweden',tile:'SEK 900 for all of Sweden'},
+fin:{first:100,next:0,c:'EUR',say:'€100 once, for all of Finland',tile:'€100 for all of Finland'}};
 // Academic Evaluation Centre certificate that Germany needs from some countries. Only India’s fee is confirmed.
 const APS={IN:[18000,'INR']};
 // Official pages that depend on the student’s country.
 const india=url=>(k,c)=>c=='IN'?[['India page',url]]:[];
 const PAGE={tcd:()=>[['Country requirements','https://www.tcd.ie/study/country/']],hku:()=>[['Programme figures, 2027','https://admissions.hku.hk/sites/default/files/2026-09/HKU-International-Admissions-Information-2027.pdf']],war:india('https://warwick.ac.uk/study/international/countryinformation/southasia/india/india-entry-requirements/'),car:india('https://www.cardiff.ac.uk/study/international/your-country/asia/india/entry-requirements'),tum:(k,c)=>[...(c?[['uni-assist on your country',`https://www.uni-assist.de/en/tools/info-country-by-country/details-country/country/${c.toLowerCase()}/`]]:[]),...(c=='IN'?[['DAAD on Indian certificates','https://www.daad.in/en/study-research-in-germany/studying-in-germany/bachelor-studies/'],['APS India fee','https://aps-india.de/wp-content/uploads/2026/11/Leaflet_XII-Grade-1.pdf']]:[])]};
+// Every Swedish university uses the same national English rule.
+for(const u of UNIS)if(u.cc=='SE')EXEMPT[u.id]=EXEMPT.sse;
+// School English grades these accept instead of a test, at the lowest usual level.
+Object.assign(EXEMPT,{'gb-ucl':{ib:5,al:4},'gb-leeds':{ib:4,al:4},'gb-nottingham':{ib:4,al:4},'gb-durham':{al:4},'gb-bristol':{al:4},'gb-bath':{al:4},'gb-ncl':{ib:4,al:4},'gb-york':{al:4},'gb-ox':{al:6}});
+for(const u of UNIS)if(u.st=='University of California')EXEMPT[u.id]={ib:6};

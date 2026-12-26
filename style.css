@@ -1,7 +1,8 @@
 :root{color-scheme:light dark;
 --sky1:light-dark(#6ccbf5,#04202f);--sky2:light-dark(#dff6fd,#0b4555);--ink:light-dark(#07334a,#e9f8fb);--soft:light-dark(#35596b,#b3d3dc);
 --glass:light-dark(rgba(255,255,255,.8),rgba(6,38,52,.82));--edge:light-dark(#fff,rgba(160,225,240,.35));--field:light-dark(#fff,#0a2f3f);--line:light-dark(#a9cfdd,#2f6577);
---blue:light-dark(#0566b5,#79d2ff);--green:light-dark(#1b7f36,#93eda0);--bad:light-dark(#b3261e,#ffaaa0);--page:light-dark(#e4f6fa,#062a38)}
+--blue:light-dark(#0566b5,#79d2ff);--green:light-dark(#1b7f36,#93eda0);--bad:light-dark(#b3261e,#ffaaa0);--page:light-dark(#e4f6fa,#062a38);--rim:light-dark(#4d93ad,#4f93a6);
+--tide:linear-gradient(light-dark(rgba(92,214,226,.5),rgba(24,140,160,.6)),light-dark(rgba(120,214,120,.6),rgba(28,120,78,.75)));--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='12' viewBox='0 0 160 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6C13 0 27 0 40 6S67 12 80 6 107 0 120 6 147 12 160 6V12H0Z'/%3E%3C/svg%3E")}
 :root{--night:0}@media(prefers-color-scheme:dark){:root{--night:1}}
 :root[data-theme=light]{color-scheme:light;--night:0}:root[data-theme=dark]{color-scheme:dark;--night:1}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -23,9 +24,18 @@ header{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32p
 #brand i,.lamp{border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff 0 12%,transparent 34%),linear-gradient(#5ed0ff,#2a9d46)}
 #brand i{width:22px;height:22px}
 .copy>p{font-size:19px;margin:16px 0 26px;max-width:44ch}
-.btn,button{font:600 16px/1.2 Hind,"Segoe UI",system-ui,sans-serif;min-height:46px;padding:4px 22px 2px;border-radius:999px;border:1px solid light-dark(#0b6a8f,#8fe3f0);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn,button{font:600 16px/1.2 Hind,"Segoe UI",system-ui,sans-serif;min-height:46px;padding:4px 22px 2px;border-radius:999px;border:3px solid light-dark(#075a7d,#8fe3f0);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .btn,.go{color:#fff;text-shadow:0 1px 1px rgba(0,40,50,.45);background:linear-gradient(rgba(255,255,255,.38),rgba(255,255,255,.08) 49%,transparent 50%),linear-gradient(95deg,#0a6db8,#17803a);box-shadow:0 3px 10px rgba(4,60,80,.25),inset 0 1px rgba(255,255,255,.6)}
-.plain{background:var(--field);color:var(--ink);border-color:var(--line)}
+.plain{background-color:var(--field);color:var(--ink);border-color:var(--rim)}
+/* Water that rises inside a button and drifts, like the bubble. */
+.btn,button,.tile{position:relative;isolation:isolate;overflow:hidden}
+.btn::before,button::before,.tile::before{content:"";position:absolute;inset:-3px;z-index:-1;background:var(--tide);transform:translateY(105%);transition:transform 1.3s cubic-bezier(.3,.7,.3,1);
+-webkit-mask:var(--wave) repeat-x 0 0/160px 12px,linear-gradient(#000 0 0) no-repeat 0 11px/100% 100%;mask:var(--wave) repeat-x 0 0/160px 12px,linear-gradient(#000 0 0) no-repeat 0 11px/100% 100%}
+.btn::before,.go::before,.chips [aria-pressed=true]::before{background:rgba(0,44,70,.36)}
+.tile::before{transition-duration:1.7s}
+.btn:focus-visible::before,button:focus-visible::before,.tile:has(:focus-visible)::before{transform:translateY(34%);animation:drift 6s linear infinite}
+@media(hover:hover){.btn:hover::before,button:hover::before,.tile:hover::before{transform:translateY(34%);animation:drift 6s linear infinite}}
+@keyframes drift{to{-webkit-mask-position:160px 0,0 11px;mask-position:160px 0,0 11px}}
 #orb{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 45%,light-dark(rgba(255,255,255,.55),rgba(10,70,90,.55)),light-dark(rgba(190,238,250,.65),rgba(4,40,56,.8)) 72%,light-dark(#fff,#9be8f5));box-shadow:0 24px 50px rgba(4,60,80,.3),inset 0 0 0 2px light-dark(rgba(255,255,255,.95),rgba(170,235,245,.6)),inset 0 -18px 40px rgba(20,140,120,.28)}
 #orb::after{content:"";position:absolute;left:17%;top:5%;width:66%;height:34%;border-radius:50%;background:linear-gradient(light-dark(rgba(255,255,255,.92),rgba(255,255,255,.35)),transparent)}
 #water{position:absolute;inset:auto 0 0;height:8%;background:linear-gradient(light-dark(rgba(92,214,226,.75),rgba(22,140,160,.8)),light-dark(rgba(110,205,110,.85),rgba(26,122,76,.9)));transition:height .9s ease}
@@ -40,14 +50,17 @@ legend{padding:0 0 4px;float:left;margin-bottom:12px}legend+*{clear:both}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:16px 20px;align-items:end}
 .tight{grid-template-columns:repeat(auto-fill,minmax(min(100%,124px),1fr))}@media(min-width:760px){.tight{grid-template-columns:repeat(3,minmax(0,1fr))}}
 label{font-weight:500}
-input,select{display:block;width:100%;height:48px;margin-top:5px;padding:3px 14px 0;font:400 16px Hind,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px}
+input,select{display:block;width:100%;height:48px;margin-top:5px;padding:3px 14px 0;font:400 16px Hind,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--field);border:2px solid var(--rim);border-radius:12px}
 input[type=checkbox]{width:24px;height:24px;margin:0;flex:none;accent-color:#17803a}
-#chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-#chips button{background:var(--field);color:var(--ink);border-color:var(--line);padding-inline:17px}
-#chips button[aria-pressed=true]{color:#fff;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.06) 49%,transparent 50%),linear-gradient(95deg,#0a6db8,#17803a);border-color:transparent}
-#q{max-width:420px}
+#keep{margin-top:16px}.chips:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{background-color:var(--field);color:var(--ink);border-color:var(--rim);padding-inline:16px;gap:8px}
+.chips small{margin:0;font-size:14px;font-variant-numeric:tabular-nums}.chips [aria-pressed=true] small{color:#fff}
+.chips button[aria-pressed=true]{color:#fff;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.06) 49%,transparent 50%),linear-gradient(95deg,#0a6db8,#17803a);border-color:light-dark(#075a7d,#8fe3f0)}
+.seek{max-width:640px}.after{margin:12px 0 0}
 #tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:8px;margin:16px 0}
-.tile{display:flex;gap:12px;align-items:center;min-height:58px;padding:8px 14px;background:var(--field);border:2px solid var(--line);border-radius:14px;cursor:pointer}
+.tile{display:flex;gap:12px;align-items:center;min-height:58px;padding:8px 14px;background:var(--field);border:3px solid var(--rim);border-radius:14px;cursor:pointer}
+#tiles h4{grid-column:1/-1;margin:10px 0 0;font-size:17px;font-weight:600;line-height:1.3}
+#none{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .tile:has(:checked){border-color:var(--green)}
 .tile span{line-height:1.25}small{display:block;color:var(--soft);font-weight:400;font-size:14px;line-height:1.35;margin-top:3px}
 .oops{color:var(--bad);font-weight:500}
@@ -66,7 +79,7 @@ input[type=checkbox]{width:24px;height:24px;margin:0;flex:none;accent-color:#178
 #unis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px;margin:26px 0 56px;align-items:start}
 .u{padding:22px 24px}.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
 .head strong{font-size:19px;text-align:right;font-variant-numeric:tabular-nums}
-.head span{color:var(--soft);font-size:15px}.head span:last-child{text-align:right}
+.head span{color:var(--soft);font-size:15px;grid-column:1/-1}
 .lights{display:flex;align-items:center;gap:7px;margin:14px 0 6px;flex-wrap:wrap}
 .lamp{width:20px;height:20px;background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.9) 0 10%,transparent 36%),light-dark(#b9d3dc,#1d4a5a);box-shadow:inset 0 0 0 1px rgba(0,50,70,.25)}
 .lamp.lit{background:radial-gradient(circle at 35% 25%,#fff 0 12%,transparent 38%),linear-gradient(#ff7a66,#d3271a)}
@@ -76,8 +89,11 @@ input[type=checkbox]{width:24px;height:24px;margin:0;flex:none;accent-color:#178
 .st{font-weight:600;font-size:15px}.ok{color:var(--green)}.no{color:var(--bad)}.todo{color:var(--blue)}.ex{color:light-dark(#8a4b00,#ffcb7d)}.chk{color:var(--soft)}
 details{border-top:1px solid var(--line)}summary{min-height:46px;display:flex;align-items:center;cursor:pointer;color:var(--blue);font-weight:500;text-decoration:underline;text-underline-offset:3px}
 details>div{display:grid;gap:10px;padding-bottom:6px}details ul{margin:0;padding-left:20px}
+.dates{margin-top:12px}.dates ol{margin:0 0 6px;padding:0;list-style:none}.dates li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 12px;padding:8px 0;border-top:1px solid var(--line)}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 16px;margin-top:12px;align-items:end}.pair{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px}.pair select{padding-inline:8px}.find{margin-top:8px;font-size:15px}.find a{display:inline-block;padding:10px 0}
 .warn{color:var(--bad);font-weight:500;margin-top:10px}
 #how{margin-bottom:64px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 36px;margin-top:20px}.cols p{margin-top:4px}
 #bar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:20px;padding:9px 16px;background:light-dark(rgba(255,255,255,.95),rgba(4,32,46,.96));border-top:1px solid var(--line);font-weight:600}
 @media(max-width:760px){#scene i{background:linear-gradient(light-dark(rgba(255,255,255,.86),rgba(3,24,38,.74)) 45%,transparent 78%)}.lights p{margin-left:0;flex-basis:100%}header{grid-template-columns:minmax(0,1fr);gap:26px;padding-bottom:36px}#brand{margin-bottom:18px}#orb{width:min(74vw,290px)}.sum{grid-template-columns:minmax(0,1fr)}.u{padding:18px}#bar{justify-content:space-between}#bar .btn{padding-inline:16px}}
-@media(prefers-reduced-motion:reduce){#water,#water svg{animation:none;transition:none}}
+@media(max-width:430px){.req li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#water,#water svg,.btn::before,button::before,.tile::before{animation:none!important;transition:none}}
