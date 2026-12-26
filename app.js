@@ -319,7 +319,7 @@ function tiles(){
   +(hidden>0?`<button type="button" class="plain" id="more">Show ${Math.min(hidden,PAGE_SIZE*2)} more of ${hidden.toLocaleString('en-US')}</button>`:'')
   +(extra&&!hidden?`<button type="button" class="plain" id="every">Show ${extra} we have not checked</button>`:'')
   +(q&&q.length>2&&!hidden?`<button type="button" class="plain" id="own">Add “${esc($('q').value.trim())}” yourself</button>`:'')
-  +(!any?`We have fees or dates for ${total} universities in ${Object.keys(BYCC).length} places. You can also add any other university in the world.`:'');
+  +(!any?`We list ${total} universities in ${Object.keys(BYCC).length} places, with the fees and dates we could confirm. You can also add any other university in the world.`:'');
  $('keep').hidden=!any;document.querySelectorAll('#keep button').forEach(b=>b.setAttribute('aria-pressed',keep.includes(b.dataset.keep)));
  document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',S.where.includes(b.dataset.p)));
  $('other').value=''}

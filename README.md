@@ -16,8 +16,8 @@ A free page that estimates what it costs to apply to universities abroad, and sh
 Open `index.html` in a browser. There is no build step.
 
 ## What is checked, and what is not
-- 1,617 universities in 29 places have a fee, a date or both from an official source. The page links that source and gives the date it was read.
-- Marks and English scores are checked for a much smaller group, mainly the first 37 and some UK universities. Everywhere else the page says "We have not checked".
+- Of 1,617 universities in 29 places, all but 9 have a fee, a date or both from an official source. The page links that source and gives the date it was read.
+- Marks and English scores are checked for a much smaller group: marks for the first 37, English scores for 95. Everywhere else the page says "We have not checked".
 - US rounds and fees come from the Common App's requirements table for 2026-27, updated 4 December 2026. Its SAT and ACT column is written for US students.
 - The page does not check whether a university teaches a given course. It links to a search of that university's site.
 - 2028 dates are this cycle's dates moved on by a year, and are labelled "expected around".
