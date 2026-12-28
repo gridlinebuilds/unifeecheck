@@ -12,7 +12,7 @@ A free page that estimates what it costs to apply to universities abroad, and sh
 - `english.js`: English scores for 41 more of the most searched universities, each with its page.
 - `directory.js`: about 8,300 other universities, names and websites only. Built by `tools/directory.js`. It loads only when a student searches or opens a country.
 - `app.js`: the sums, checks and layout.
-- `visits.js`: the visit counter ([GoatCounter](https://www.goatcounter.com), no cookies). It is off until a site code is filled in, and never sees anyone's answers.
+- `visits.js`: the visit counter ([GoatCounter](https://www.goatcounter.com), no cookies). It runs only on the public address, and never sees anyone's answers.
 - `old.css`: the same look in light colours for phones that don't know `light-dark()`. Run `python3 tools/old.py` after every change to `style.css`.
 - `404.html`: shown for any wrong address. `icon.*`, `preview.jpg`: the tab icon and the picture shown when someone shares the link.
 - `fonts/`: Hind, SIL Open Font License, full text in `fonts/LICENSE.txt`.
