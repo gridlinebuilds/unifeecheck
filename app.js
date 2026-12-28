@@ -158,10 +158,11 @@ function englishCheck(u,s){
  if(sch&&!X.help)return{st:'ok',n:1,track:s.kind=='p'&&s.sys=='ib',t:`Your school English covers it. It accepts ${SAYS[s.sys](own)}.${more1}`};
  const satOK=e.srw&&s.srw>=e.srw&&(!e.tot||s.sat>=e.tot);
  if(satOK&&!e.ask)return{st:'ok',n:1,t:`Your SAT Reading and Writing ${s.srw} covers ${e.srw}${e.tot?`, and your total covers ${e.tot}`:''}.`};
- if(INDIAN.includes(s.sys)&&e.b12&&s.eng12>=e.b12)return{st:'ok',n:1,track:s.kind=='p',t:`Your Class 12 English ${s.eng12}% covers ${e.b12}%.${more1}`};
+ const b12=s.sys=='state'&&e.b12s!=null?e.b12s:e.b12;
+ if(INDIAN.includes(s.sys)&&b12&&s.eng12>=b12)return{st:'ok',n:1,track:s.kind=='p',t:`Your Class 12 English ${s.eng12}% covers ${b12}%.${more1}`};
  if(e.med&&e.auto&&s.med>=e.med&&!inList(X.always,s.sys))return{st:'ok',n:1,t:'Not needed, because your school teaches in English.'};
  const usual=e.soft?'Usual scores: ':'You need ';
- const more=[e.srw&&!e.ask?`SAT Reading and Writing ${e.srw}${e.tot?` with a total of ${e.tot}`:''}`:'',INDIAN.includes(s.sys)&&e.b12?`Class 12 English ${e.b12}%`:'',own&&!X.help?SAYS[s.sys](own):''].filter(Boolean);
+ const more=[e.srw&&!e.ask?`SAT Reading and Writing ${e.srw}${e.tot?` with a total of ${e.tot}`:''}`:'',INDIAN.includes(s.sys)&&b12?`Class 12 English ${b12}%`:'',own&&!X.help?SAYS[s.sys](own):''].filter(Boolean);
  const ask=usual+accepts(e)+(more.length?`. ${more.join(', or ')} also works`:'')+'.';
  if(speak&&!X.c&&!X.only)return{st:'chk',t:'Many universities don’t ask students from English-speaking countries for a test. We could not confirm that here, so check before you book one. '+ask};
  if(listed)return{st:'chk',n:1,need:1,maybe:1,t:X.ct+' Otherwise '+ask[0].toLowerCase()+ask.slice(1)};

@@ -9,6 +9,7 @@ A free page that estimates what it costs to apply to universities abroad, and sh
 - `us.js`: US colleges and Common App members abroad, MIT, the University of California and California State University.
 - `systems.js`: school certificates, the marks universities ask for from each one, shared application fees and English exemptions.
 - `courses.js`: the 25 subjects, application rounds and tests that depend on the subject.
+- `english.js`: English scores for 41 more of the most searched universities, each with its page.
 - `directory.js`: about 8,300 other universities, names and websites only. Built by `tools/directory.js`. It loads only when a student searches or opens a country.
 - `app.js`: the sums, checks and layout.
 - `visits.js`: the visit counter ([GoatCounter](https://www.goatcounter.com), no cookies). It is off until a site code is filled in, and never sees anyone's answers.
@@ -21,7 +22,7 @@ Open `index.html` in a browser. There is no build step. The live copy is at http
 
 ## What is checked, and what is not
 - Of 1,617 universities in 29 places, all but 9 have a fee, a date or both from an official source. The page links that source and gives the date it was read.
-- Marks and English scores are checked for a much smaller group: marks for the first 37, English scores for 95. Everywhere else the page says "We have not checked".
+- Marks and English scores are checked for a much smaller group: marks for the first 37, English scores for 136. Everywhere else the page says "We have not checked".
 - US rounds and fees come from the Common App's requirements table for 2026-27, updated 4 December 2026. Its SAT and ACT column is written for US students.
 - The page does not check whether a university teaches a given course. It links to a search of that university's site.
 - 2028 dates are this cycle's dates moved on by a year, and are labelled "expected around".
