@@ -1,10 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>UniFeeCheck</title>
+<title>UniFeeCheck: university application fees, deadlines and requirements</title>
 <meta name="claude:search" content="A free planner for students applying to undergraduate courses abroad. Choose your country and school certificate, and the questions, grading scale, requirements and documents change to match. Enter marks and test scores, choose a subject and an application round such as Early Decision, Early Action or Regular Decision, pick universities in the US, UK, Canada, Australia, Europe or Asia, and see the estimated cost of applying, every deadline in order and what each one still needs. Natural sky, lake and green hills, with a glass bubble that fills up as requirements are met. Also called a college application cost and requirements calculator.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&display=swap">
+<meta name="description" content="See what applying to universities abroad will cost you, every deadline in order and what each one asks from students with your school certificate. Free, no sign-up.">
+<meta name="theme-color" content="#6ccbf5" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#04202f" media="(prefers-color-scheme:dark)">
+<link rel="canonical" href="https://gridlinebuilds.github.io/unifeecheck/">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon.png" type="image/png" sizes="96x96"><link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="UniFeeCheck"><meta property="og:url" content="https://gridlinebuilds.github.io/unifeecheck/">
+<meta property="og:title" content="Know the cost before you apply abroad"><meta property="og:description" content="Application fees, deadlines and entry requirements for your country and school certificate. Free, no sign-up.">
+<meta property="og:image" content="https://gridlinebuilds.github.io/unifeecheck/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UniFeeCheck. Know the cost before you apply abroad."><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
+<script>if(!CSS.supports('color','light-dark(red,blue)')){const l=document.createElement('link');l.rel='stylesheet';l.href='old.css';document.head.append(l)}</script>
 </head><body>
 <div id="scene" aria-hidden="true"><i></i></div>
 <header class="wrap">
@@ -15,6 +22,7 @@
 <div id="orb" role="img" aria-label="Nothing entered yet"><div id="water"><svg viewBox="0 0 800 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20C50 0 150 0 200 20S350 40 400 20 550 0 600 20 750 40 800 20V40H0Z"/></svg></div><div id="read"><b id="obig">Your total</b><span id="osub">appears here</span></div></div>
 </header>
 <main class="wrap">
+<noscript><p class="glass">This page needs JavaScript to work out your plan. Please turn it on and reload.</p></noscript>
 <form id="start" class="glass" autocomplete="off">
 <fieldset><legend>About you</legend><div class="grid">
 <label for="country">Your country of citizenship<select id="country"><option value="">Choose a country</option></select></label>
@@ -59,8 +67,9 @@
 <div><h3>Every university</h3><p id="cover"></p></div>
 <div><h3>Not in the total</h3><p>Taking the SAT or AP exams, entrance tests other than the LNAT, extra test reports, translations, resits, visas, deposits, travel, tuition and living costs.</p></div>
 <div><h3>Prices and rates</h3><p id="rates"></p></div>
-<div><h3>Your answers</h3><p>They stay in this browser. Nothing you type is sent to us.</p></div>
+<div><h3>Your answers</h3><p id="private">They stay in this browser. Nothing you type is sent to us.</p></div>
 <div><h3>Before you pay</h3><p>This site is unofficial. Fees and rules change, deadlines are in the university’s time zone, and some courses ask for more than the figure shown. Open the official page first.</p></div>
+<div><h3>Found a mistake?</h3><p><a href="https://github.com/gridlinebuilds/unifeecheck/issues/new">Report it on GitHub</a> with a link to the university’s own page. The <a href="https://github.com/gridlinebuilds/unifeecheck">code and data</a> are open source, free to check and reuse under the AGPL.</p></div>
 </div></section></main>
 <div id="bar" hidden><span id="btxt"></span><a class="btn" href="#plan">See my plan</a></div>
-<script src="data.js"></script><script src="more.js"></script><script src="us.js"></script><script src="systems.js"></script><script src="courses.js"></script><script src="app.js"></script></body></html>
+<script src="visits.js"></script><script src="data.js"></script><script src="more.js"></script><script src="us.js"></script><script src="systems.js"></script><script src="courses.js"></script><script src="app.js"></script></body></html>

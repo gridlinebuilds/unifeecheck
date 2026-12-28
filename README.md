@@ -11,9 +11,13 @@ A free page that estimates what it costs to apply to universities abroad, and sh
 - `courses.js`: the 25 subjects, application rounds and tests that depend on the subject.
 - `directory.js`: about 8,300 other universities, names and websites only. Built by `tools/directory.js`. It loads only when a student searches or opens a country.
 - `app.js`: the sums, checks and layout.
+- `visits.js`: the visit counter ([GoatCounter](https://www.goatcounter.com), no cookies). It is off until a site code is filled in, and never sees anyone's answers.
+- `old.css`: the same look in light colours for phones that don't know `light-dark()`. Run `python3 tools/old.py` after every change to `style.css`.
+- `404.html`: shown for any wrong address. `icon.*`, `preview.jpg`: the tab icon and the picture shown when someone shares the link.
+- `fonts/`: Hind, SIL Open Font License, full text in `fonts/LICENSE.txt`.
 - `day.webp`, `night.webp`: backgrounds, drawn by `tools/scene.py`.
 
-Open `index.html` in a browser. There is no build step.
+Open `index.html` in a browser. There is no build step. The live copy is at https://gridlinebuilds.github.io/unifeecheck/
 
 ## What is checked, and what is not
 - Of 1,617 universities in 29 places, all but 9 have a fee, a date or both from an official source. The page links that source and gives the date it was read.
@@ -22,6 +26,9 @@ Open `index.html` in a browser. There is no build step.
 - The page does not check whether a university teaches a given course. It links to a search of that university's site.
 - 2028 dates are this cycle's dates moved on by a year, and are labelled "expected around".
 - Universities in `directory.js` are not checked at all. The student types in the fee and the date.
+
+## Found a mistake?
+Open an issue with a link to the university's own page, or send a pull request.
 
 ## Rules for changing data
 - Use the university's own page or the application service. Link it, and write the date you read it.

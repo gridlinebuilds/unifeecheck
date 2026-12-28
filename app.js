@@ -294,9 +294,12 @@ for(const u of UNIS){u.nm=plainText(u.n);u.key=plainText([u.n,u.p,place(u.cc),u.
 // Two quick filters for long lists.
 const KEEP={free:u=>!u.grp&&u.f!=null&&!feeOf(u,S),open:u=>!closed(u)};let keep=[];
 // Best matches first: the whole word in the name, then anywhere, then the start of a word. Letters inside a word count only if nothing else fits.
+// Among equals, the shortest names come first, with a small lift for the ones checked by hand: "Boston" finds Boston University before Boston Architectural College.
+const COMMON=new Set('the of at in and for university college institute'.split(' '));
 function search(list,words){
  const rank=u=>words.every(w=>u.nm.includes(` ${w} `))?0:words.every(w=>u.key.includes(` ${w} `))?1:words.every(w=>u.key.includes(' '+w))?2:words.every(w=>u.key.includes(w))?3:4;
- const l=list.map(u=>[rank(u),u]).filter(x=>x[0]<4).sort((a,b)=>a[0]-b[0]),top=l[0]?.[0];return l.filter(x=>top==3||x[0]<3).map(x=>x[1])}
+ const more=u=>{const n=u.nm.trim().split(' ').filter(w=>!COMMON.has(w)&&!words.includes(w)).length;return u.e&&!u.gen?Math.max(n-1,.5)-.01:n};
+ const l=list.map(u=>[rank(u),more(u),u]).filter(x=>x[0]<4).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),top=l[0]?.[0];return l.filter(x=>top==3||x[0]<3).map(x=>x[2])}
 // The open list of every other university is a big file, so it loads only when it is needed.
 function needDirectory(){if(asked)return;asked=true;const t=document.createElement('script');t.src='directory.js';
  t.onload=()=>{dir=Object.entries(DIRECTORY).flatMap(([cc,l])=>l.split('\n').map(x=>{const[n,w]=x.split('|');return{id:'x-'+cc+'-'+w,n,cc,w,nm:plainText(n),key:plainText(n+' '+place(cc)+' '+w)}}));tiles()};
@@ -310,9 +313,11 @@ function tiles(){
  const any=q||S.where.length;if(any)needDirectory();
  const sub=u=>`${u.p}, ${u.own?'not checked by us':price(u)}${closed(u)?', deadline passed':''}`;
  let left=shownN;const a=ours.slice(0,left);left-=a.length;const b=others.slice(0,Math.max(left,q?6:0));
- $('tiles').innerHTML=(on.length?`<h4>Your list</h4>${on.map(u=>tile(u.id,u.n,sub(u),1)).join('')}`:'')
+ // While someone searches, the matches come before their own list.
+ const own=on.length?`<h4>Your list</h4>${on.map(u=>tile(u.id,u.n,sub(u),1)).join('')}`:'';
+ $('tiles').innerHTML=(q?'':own)
   +(a.length?`<h4>${on.length?'Add more':'Tick the ones you like'}</h4>${a.map(u=>tile(u.id,u.n,sub(u))).join('')}`:'')
-  +(b.length?`<h4>Not checked by us <small>From an open list. You can add the fee and date yourself. Some names may be old.</small></h4>${b.map(u=>tile(u.id,u.n,place(u.cc))).join('')}`:'');
+  +(b.length?`<h4>Not checked by us <small>From an open list. You can add the fee and date yourself. Some names may be old.</small></h4>${b.map(u=>tile(u.id,u.n,place(u.cc))).join('')}`:'')+(q?own:'');
  const hidden=ours.length-a.length+others.length-b.length,out=S.where.filter(c=>BYCC[c]>12),extra=!q&&!S.more&&dir&&!keep.length?dir.filter(u=>out.includes(u.cc)).length:0;
  const total=UNIS.length.toLocaleString('en-US');
  $('none').innerHTML=(any&&!ours.length&&!others.length&&(dir||keep.length)?q||keep.length?'No match. ':'':'')
@@ -373,6 +378,8 @@ $('other').innerHTML=opt('','Another country')+Object.keys(HOME).filter(c=>!BYCC
 $('sub').innerHTML=opt('','Not sure yet')+Object.entries(SUBJECTS).map(([k,v])=>opt(k,v[0])).join('');
 $('when').innerHTML=Object.entries(WHEN).map(([k,v])=>opt(k,v)).join('');
 $('rates').innerHTML='Exchange rates are from the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">European Central Bank</a> on 24 December 2026, and an <a href="https://github.com/fawazahmed0/exchange-api">open rates project</a> for other currencies. IELTS and TOEFL prices come from <a href="https://bandladder.com/guides/ielts-exam-fee-2026">two</a> <a href="https://www.toeflmocktests.com/blog/toefl-fees-2026/">guides</a>. India’s were also checked with <a href="https://www.idp.com/india/ielts/book-a-test/">IDP</a> and <a href="https://www.in.ets.org/toefl/test-takers/ibt/register/fees.html">ETS</a>. The Duolingo price of US$70 is before tax.';
+if(PUBLIC)$('private').textContent+=' GitHub hosts this site and logs visitors’ IP addresses for security.';
+if(COUNTER&&PUBLIC)$('private').textContent+=' We count visits, and how many people add a first university, with GoatCounter. It uses no cookies. It sees your browser, country, language, screen width and the page that sent you here, never your answers.';
 $('cover').innerHTML=`We have ${UNIS.length.toLocaleString('en-US')} universities in ${Object.keys(BYCC).length} places, mostly from official national lists and the Common App’s own table. For many we only have the fee and dates, and the page says what we have not checked. Every other university comes from an <a href="https://github.com/Hipo/university-domains-list" target="_blank" rel="noopener">open list</a>, and you fill in its fee and date yourself.`;
 const changed=focus=>{save();results(focus)};
 $('start').addEventListener('submit',e=>e.preventDefault());
@@ -389,7 +396,7 @@ $('start').addEventListener('input',e=>{const{id,value}=e.target;
  else if(id=='marks')S.marks=num(value,markRange(S));
  else if(id=='esch')S.esch=num(value,eschRange(S));
  else if(id in NUM)S[id]=num(value,NUM[id]);
- else if(e.target.dataset.u){const u=e.target.dataset.u,x=dir?.find(d=>d.id==u);if(e.target.checked){if(x&&!S.own[u])S.own[u]={n:x.n,cc:x.cc,w:x.w};S.on=[...S.on,u]}else S.on=S.on.filter(i=>i!=u);tiles();$('c-'+u)?.focus({preventScroll:true})}
+ else if(e.target.dataset.u){const u=e.target.dataset.u,x=dir?.find(d=>d.id==u);if(e.target.checked){if(x&&!S.own[u])S.own[u]={n:x.n,cc:x.cc,w:x.w};S.on=[...S.on,u];countPlan()}else S.on=S.on.filter(i=>i!=u);tiles();$('c-'+u)?.focus({preventScroll:true})}
  changed()});
 $('start').addEventListener('focusout',e=>{const i=e.target.id;if(i in NUM||i=='marks')complain(e.target,e.target.value!==''&&S[i]==null)});
 $('chips').addEventListener('click',e=>{const p=e.target.closest('button')?.dataset.p;if(!p)return;S.where=S.where.includes(p)?S.where.filter(x=>x!=p):[...S.where,p];S.more=false;shownN=PAGE_SIZE;$('q').value='';save();tiles()});
@@ -403,7 +410,7 @@ $('plan').addEventListener('click',async e=>{
  if(e.target.id=='reset'){undo=S;S=blank();begin();$('none').innerHTML='Cleared. <button type="button" class="plain" id="undo">Undo</button>';$('start').scrollIntoView()}});
 $('none').addEventListener('click',e=>{const i=e.target.id;if(i=='undo'&&undo){S=undo;undo=null;begin()}
  if(i=='more'){shownN+=PAGE_SIZE*2;tiles()}if(i=='every'){S.more=true;shownN+=PAGE_SIZE;tiles()}
- if(i=='own'){const n=$('q').value.trim().slice(0,120),cc=S.where.at(-1)||S.country||'US',id='x-'+cc+'-own-'+flat(n).replace(/[^a-z0-9]+/g,'-');S.own[id]={n,cc,w:''};S.on=[...new Set([...S.on,id])];$('q').value='';tiles();changed()}});
+ if(i=='own'){const n=$('q').value.trim().slice(0,120),cc=S.where.at(-1)||S.country||'US',id='x-'+cc+'-own-'+flat(n).replace(/[^a-z0-9]+/g,'-');S.own[id]={n,cc,w:''};S.on=[...new Set([...S.on,id])];countPlan();$('q').value='';tiles();changed()}});
 function begin(){$('q').value='';fields();tiles();changed()}
 const start=d=>{let o=null;try{o=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('unifeecheck3')||localStorage.getItem('unifeecheck2'))}catch{}S=load(d?.on?d:o);begin()};
 window.claude?.hot?.snapshot?.(()=>S);
