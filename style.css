@@ -101,7 +101,7 @@ details>div{display:grid;gap:10px;padding-bottom:6px}details ul{margin:0;padding
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px 16px;margin-top:12px;align-items:end}.pair{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px}.pair select{padding-inline:8px}.find{margin-top:8px;font-size:15px}.find a{display:inline-block;padding:10px 0}
 .warn{color:var(--bad);font-weight:500;margin-top:10px}
 #how{margin-bottom:64px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 36px;margin-top:20px}.cols p{margin-top:4px}
-#bar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:20px;padding:9px 16px;background:light-dark(rgba(255,255,255,.95),rgba(4,32,46,.96));border-top:1px solid var(--line);font-weight:600}
+#bar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:center;align-items:center;gap:20px;padding:9px 16px;background:light-dark(#fff,#04202e);border-top:1px solid var(--line);font-weight:600}
 @media(max-width:760px){#scene i{background:linear-gradient(light-dark(rgba(255,255,255,.86),rgba(3,24,38,.74)) 45%,transparent 78%)}.lights p{margin-left:0;flex-basis:100%}header{grid-template-columns:minmax(0,1fr);gap:26px;padding-bottom:36px}#brand{margin-bottom:18px}#orb{width:min(74vw,290px)}.sum{grid-template-columns:minmax(0,1fr)}.u{padding:18px}#bar{justify-content:space-between}#bar .btn{padding-inline:16px}}
 @media(max-width:430px){.req li{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#water,#water svg,.btn::before,button::before,.tile::before{animation:none!important;transition:none}}

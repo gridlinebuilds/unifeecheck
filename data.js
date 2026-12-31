@@ -10,7 +10,7 @@ const SYM={USD:'US$',HKD:'HK$',SGD:'S$',EUR:'€',SEK:'SEK ',GBP:'£',CAD:'CA$',
 
 // Test prices. IELTS: local currency, from bandladder.com, which reads the booking sites. India confirmed on idp.com.
 // TOEFL: India confirmed on ets.org, the rest from toeflmocktests.com in US dollars before tax.
-const IELTS={IN:[19000,'INR'],PK:[75600,'PKR'],BD:[31100,'BDT'],LK:[77000,'LKR'],NP:[36000,'NPR'],PH:[14470,'PHP'],NG:[299000,'NGN'],AE:[1590,'AED'],SA:[1705,'SAR'],VN:[4664000,'VND'],CN:[1890,'CNY'],GB:[225,'GBP'],AU:[505,'AUD'],CA:[359,'CAD'],US:[325,'USD'],NZ:[505,'NZD'],IE:[220,'EUR'],KE:[41580,'KES'],GH:[3720,'GHS'],EG:[10200,'EGP']};
+const IELTS={IN:[19000,'INR'],PK:[75600,'PKR'],BD:[31100,'BDT'],LK:[77000,'LKR'],NP:[36000,'NPR'],PH:[14480,'PHP'],NG:[299000,'NGN'],AE:[1590,'AED'],SA:[1705,'SAR'],VN:[4664000,'VND'],CN:[1890,'CNY'],GB:[225,'GBP'],AU:[505,'AUD'],CA:[361,'CAD'],US:[325,'USD'],NZ:[505,'NZD'],IE:[220,'EUR'],KE:[41580,'KES'],GH:[3720,'GHS'],EG:[10200,'EGP']};
 const IELTS_IN_2027=20900;
 const TOEFL={IN:[15729,'INR'],US:[280,'USD'],GB:[270,'USD'],CA:[249,'USD'],AU:[293,'USD'],DE:[293,'USD'],FR:[294,'USD'],AE:[345,'USD'],SA:[345,'USD'],KW:[340,'USD'],SG:[275,'USD'],MY:[204,'USD'],PK:[230,'USD'],BD:[215,'USD'],NP:[205,'USD'],LK:[210,'USD'],ID:[199,'USD'],JP:[195,'USD'],KR:[232,'USD'],TR:[185,'USD'],NG:[170,'USD'],CH:[475,'USD']};
 const DUOLINGO=[70,'USD'],SAT_SEND=[15,'USD'];

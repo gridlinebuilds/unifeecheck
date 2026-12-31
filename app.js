@@ -241,12 +241,39 @@ function card({u,m,e,z,x,fee:f},ont){
  return`<article class="glass u"><div class="head"><h3>${esc(u.n)}</h3><strong>${shared?'Shared':noFee(u,S)?'Add fee':f==0?'Free':fmt(f)}</strong><span>${esc(u.p)}. ${feeSay(u,S,ont)}.</span></div>
 ${lamps(u)}${w?`<p class="warn">${w}</p>`:''}${u.warn?`<p class="warn">${u.warn}</p>`:''}${talk?`<p class="note">${talk}</p>`:''}
 ${inputs(u)}
-<ul class="req">${line('Course',x)}${line('Marks',m)}${line('English',e)}${line('SAT',z)}</ul>
+<ul class="req">${proofRows(u,S)}${line('Course',x)}${line('Marks',m)}${line('English',e)}${line('SAT',z)}</ul>
 <details id="d-${esc(u.id)}"${open?' open':''}><summary>${u.own?'Official site':'What to prepare, waivers and sources'}</summary><div>
 ${u.own?'<p>This one comes from an open list of universities, so we have not checked its fee, dates or requirements. Everything you type here counts towards your total.</p>':`${docs.length?`<ul>${docs.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}${!u.k.length?'<p>We have not found a full document list yet.</p>':''}
 ${feeOf(u,S)?`<p>${SAY[waiver(u,S)]}${u.t||''}</p>`:''}${u.cov?`<p>${u.cov}</p>`:''}
 ${all.length?`<p>${all.map(x=>`${esc(x[1])}: ${nice(x[0])}`).join('<br>')}</p>`:''}`}
-${src.length?`<p>Official pages: ${src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(', ')}.${u.own?'':` Checked ${u.ck||CHECKED}${u.old?`, partly from a copy saved on ${u.old}`:''}.`}</p>`:''}</div></details></article>`}
+${src.length?`<p>Official pages: ${src.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join(', ')}.${u.own?'':` Marks, English and documents were checked on ${u.ck||CHECKED}${u.old?`, partly from a copy saved on ${u.old}`:''}.`}</p>`:''}</div></details></article>`}
+// ---------- where each fee and deadline was confirmed ----------
+const link=(t,h)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+const serviceOf=u=>SERVICE[u.grp]||(u.s.some(x=>x[1]==CA_GRID[1])?SERVICE.grid:u.st=='University of California'?SERVICE.uc:/^California State/.test(u.st||'')?SERVICE.csu:null);
+// Returns [what, where, link, day], or [what] when nothing official confirmed it.
+function proof(u,s){
+ const c=SEEN[u.id]||{},v=serviceOf(u),home=s.country==u.cc&&u.fh!=null,all=rounds(u,s);
+ const fee=noFee(u,s)||c.nofee&&!home?null:c.f&&!home&&!isEU(u,s)?['its own page',c.f,c.on]:v?.fee?[v.name,v.fee,v.on]:null;
+ const date=!all.length&&!u.roll||c.none?null:c.d?['its own page',c.d,c.on]:v?.date&&(all.length||v==SERVICE.grid)?[v.name,v.date,v.on]:null;
+ return{fee,date}}
+function proofRows(u,s){
+ if(u.own)return'';
+ const{fee,date}=proof(u,s),own=u.web?` Check ${link('its site',site(u.web)[1])}.`:'',at=x=>`Read on ${link(x[0],x[1])} on ${x[2]}.`;
+ const row=(ok,name,t)=>`<li><span class="st ${ok?'ok':'ex'}">${ok?'Confirmed':'Not confirmed'}</span><span><b>${name}.</b> ${t}</span></li>`;
+ const late=s.yr==2028?' That is this year’s date. The 2028 one is not out yet.':'';
+ if(fee&&date&&fee[0]==date[0]&&fee[2]==date[2])return row(1,'Fee and deadline',(fee[1]==date[1]?at(fee):`Read on ${fee[0].replace('own page','own pages')} (${link('fee',fee[1])}, ${link('deadline',date[1])}) on ${fee[2]}.`)+late);
+ return row(fee,'Fee',fee?at(fee):typed(u,s).f!=null?`This is the amount you typed.${own}`:(SEEN[u.id]?.nofee&&u.f!=null?`We could not confirm this amount. The official page did not open, or two official pages do not agree.${own}`:`We found no amount on an official page.${own}`))
+  +row(date,'Deadline',date?at(date)+late:typed(u,s).d&&!rounds(u,blankOwn(s,u)).length?`This is the date you typed.${own}`:`We found no official date for this year.${own}`)}
+// The total stays at the bottom of the screen until the plan itself is in view.
+let planSeen=false;
+const bar=()=>{$('bar').hidden=$('plan').hidden||planSeen};
+new IntersectionObserver(e=>{planSeen=e.at(-1).isIntersecting;bar()},{rootMargin:'0px 0px -80px'}).observe($('plan'));
+// The same for each test that is in the total.
+function testRows(r){
+ const l=[...r.all.tests.map(k=>[LABEL[k]+' price',k=='ielts'&&S.country=='IN'&&today()>='2027-01-01'?null:PRICED[k+'.'+S.country]||PRICED[k],k]),...(r.send>0?[['SAT report price',PRICED.sat]]:[]),...(r.law>0?[['LNAT price',PRICED.lnat]]:[])];
+ return l.length?`<ul class="req">${l.map(([n,x,k])=>`<li><span class="st ${x?'ok':'ex'}">${x?'Confirmed':'Not confirmed'}</span><span><b>${n}.</b> ${x?`Read on ${link(x[0],x[1])} on ${x[2]}.`:`We could not read an official price for your country, so this is ${k=='det'?'the last one we found':'from a guide'}. Check ${link('the test’s site',TESTSITE[k])} before you book.`}</span></li>`).join('')}</ul>`:''}
+const TESTSITE={ielts:'https://ielts.org/',toefl:'https://www.ets.org/toefl.html',det:'https://englishtest.duolingo.com/'};
+const blankOwn=(s,u)=>({...s,own:{...s.own,[u.id]:{}}});
 const LANG={DE:'German',AT:'German',CH:'German, French or Italian',SE:'Swedish',FI:'Finnish or Swedish',NL:'Dutch',IT:'Italian',FR:'French',ES:'Spanish',BE:'Dutch or French',DK:'Danish',JP:'Japanese',KR:'Korean'};
 const aimText=a=>LABEL[a.k]+(a.score?a.k=='det'?' '+a.score:' '+a.score.toFixed(1):'');
 const listOf=l=>{const n=l.map(x=>esc((x.u||x).n));return n.length>1?n.slice(0,-1).join(', ')+' and '+n.at(-1):n[0]};
@@ -283,7 +310,7 @@ ${why.length?`<p class="note">Could fall to <b>${fmt(r.low)}</b> if you get ${wh
 ${up?`<p class="next">Next deadline: <b>${esc(up[0].n)}, ${nice(up[1][0])}</b>, ${left(days(today(),up[1][0]))}.</p>`:''}
 ${calendar(r)}
 <div class="acts"><button type="button" class="go" id="copy">Copy my plan</button><button type="button" class="plain" id="reset">Start again</button></div><textarea id="box" readonly hidden aria-label="Your plan as text"></textarea></div>
-<div>${parts.map(([n,v])=>`<div class="row"><span>${n}</span><b>${fmt(v)}</b><div class="track"><i style="width:${v/top*100}%"></i></div></div>`).join('')}${tip}</div></div>`}
+<div>${parts.map(([n,v])=>`<div class="row"><span>${n}</span><b>${fmt(v)}</b><div class="track"><i style="width:${v/top*100}%"></i></div></div>`).join('')}${testRows(r)}${tip}</div></div>`}
 function text(r){return[`My application plan: ${fmt(r.total)} for ${r.list.length} universities`,...r.list.map(x=>{const d=round(x.u);return`${x.u.n}: ${S.crs[x.u.id]?S.crs[x.u.id]+', ':''}${noFee(x.u,S)?'fee not confirmed':x.u.grp&&!x.fee?'shared fee':fmt(x.fee)}, ${d?d[1]+' '+nice(d[0]):closed(x.u)?'deadline passed':x.u.roll||'no date yet'}`}),r.all.tests.length?`English test to take: ${r.all.aim.map(aimText).join(' and ')}, about ${fmt(r.all.price)}`:'',r.send?`Official SAT reports: ${fmt(r.send)}`:'',r.law?`LNAT law test: ${fmt(r.law)}`:'',r.extra?`APS certificate for Germany: ${fmt(r.extra)}`:'',`Includes a ${S.card}% bank charge on foreign payments. Check official pages before paying. Made with UniFeeCheck.`].filter(Boolean).join('\n')}
 const price=u=>u.grp?GROUPS[u.grp].tile:u.f==null?'fee not confirmed':feeOf(u,S)?SYMB(u.c)+feeOf(u,S).toLocaleString('en-US'):'no fee';
 // ---------- choosing universities ----------
@@ -331,7 +358,7 @@ function tiles(){
  $('other').value=''}
 function results(keepFocus){
  const r=work(S),some=r.list.length>0,f=keepFocus&&document.activeElement?.id;
- $('plan').hidden=$('bar').hidden=!some;
+ $('plan').hidden=!some;bar();
  $('plan').innerHTML=some?planHTML(r):'';$('unis').innerHTML=r.list.map(x=>card(x,r.list.some(y=>y.u.grp=='ouac'))).join('');
  $('obig').textContent=some?fmt(r.total):'Your total';$('osub').textContent=some?(r.of?`${r.done} of ${r.of} requirements ready`:'no requirements to compare yet'):'appears here';
  $('water').style.height=(some&&r.of?10+r.done/r.of*70:8)+'%';
@@ -378,7 +405,7 @@ $('chips').innerHTML=Object.keys(BYCC).sort((a,b)=>place(a).localeCompare(place(
 $('other').innerHTML=opt('','Another country')+Object.keys(HOME).filter(c=>!BYCC[c]).map(c=>[c,names.of(c)]).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,n])=>opt(c,n)).join('');
 $('sub').innerHTML=opt('','Not sure yet')+Object.entries(SUBJECTS).map(([k,v])=>opt(k,v[0])).join('');
 $('when').innerHTML=Object.entries(WHEN).map(([k,v])=>opt(k,v)).join('');
-$('rates').innerHTML='Exchange rates are from the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">European Central Bank</a> on 24 December 2026, and an <a href="https://github.com/fawazahmed0/exchange-api">open rates project</a> for other currencies. IELTS and TOEFL prices come from <a href="https://bandladder.com/guides/ielts-exam-fee-2026">two</a> <a href="https://www.toeflmocktests.com/blog/toefl-fees-2026/">guides</a>. India’s were also checked with <a href="https://www.idp.com/india/ielts/book-a-test/">IDP</a> and <a href="https://www.in.ets.org/toefl/test-takers/ibt/register/fees.html">ETS</a>. The Duolingo price of US$70 is before tax.';
+$('rates').innerHTML='Exchange rates are from the <a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html">European Central Bank</a> on 24 December 2026, and an <a href="https://github.com/fawazahmed0/exchange-api">open rates project</a> for other currencies. Your plan shows if a test price was confirmed on the official site. The other IELTS and TOEFL prices come from <a href="https://bandladder.com/guides/ielts-exam-fee-2026">two</a> <a href="https://www.toeflmocktests.com/blog/toefl-fees-2026/">guides</a>. The Duolingo price of US$70 is before tax.';
 if(PUBLIC)$('private').textContent+=' GitHub hosts this site and logs visitors’ IP addresses for security.';
 if(COUNTER&&PUBLIC)$('private').textContent+=' We count visits, and visits where someone adds a university, with GoatCounter. It uses no cookies. It sees your browser, country, language, screen width and the page that sent you here, never your answers.';
 $('cover').innerHTML=`We have ${UNIS.length.toLocaleString('en-US')} universities in ${Object.keys(BYCC).length} places, mostly from official national lists and the Common App’s own table. For many we only have the fee and dates, and the page says what we have not checked. Every other university comes from an <a href="https://github.com/Hipo/university-domains-list" target="_blank" rel="noopener">open list</a>, and you fill in its fee and date yourself.`;

@@ -21,7 +21,8 @@ A free page that estimates what it costs to apply to universities abroad, and sh
 Open `index.html` in a browser. There is no build step. The live copy is at https://gridlinebuilds.github.io/unifeecheck/
 
 ## What is checked, and what is not
-- Of 1,617 universities in 29 places, all but 9 have a fee, a date or both from an official source. The page links that source and gives the date it was read.
+- In a check on 30 and 31 December 2026, 1,024 of the 1,617 universities were looked up on their own website. For 934 the fee, the date or both were found there. For 677 only the shared application service (Common App, UCAS and others) confirms them, and 6 have neither.
+- The page says for each university where its fee and deadline were read, and when. A fee or date that no official page confirmed is marked "Not confirmed": 24 fees and 166 deadlines.
 - Marks and English scores are checked for a much smaller group: marks for the first 37, English scores for 136. Everywhere else the page says "We have not checked".
 - US rounds and fees come from the Common App's requirements table for 2026-27, updated 4 December 2026. Its SAT and ACT column is written for US students.
 - The page does not check whether a university teaches a given course. It links to a search of that university's site.
